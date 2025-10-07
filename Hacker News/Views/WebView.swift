@@ -14,15 +14,26 @@ struct WebView: UIViewRepresentable {
     let urlString: String?
     
     func makeUIView(context: Context) -> WKWebView {
-        return WKWebView()
+//        return WKWebView()
+        let webView = WKWebView()
+        webView.allowsBackForwardNavigationGestures = true
+        return webView
     }
     
-    func updateUIView(_ uiView: WKWebView, context: Context) {
+    func updateUIView(_ webView: WKWebView, context: Context) {
+        guard let urlString = urlString, let url = URL(string: urlString) else {
+            return
+        }
+        
+        let request = URLRequest(url: url)
+        webView.load(request)
+        /*
         if let safeString = urlString {
             if let url = URL(string: safeString) {
                 let request = URLRequest(url: url)
-                uiView.load(request)
+                webView.load(request)
             }
         }
+         */
     }
 }
